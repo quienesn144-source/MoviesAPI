@@ -11,33 +11,33 @@ return new class extends Migration
         Schema::create('gtv_residencias', function (Blueprint $table) {
             $table->id();
 
-            // Campos opcionales
+            // DATOS DEL ASESOR
             $table->string('asesor_externo', 50)->nullable();
             $table->string('puesto_asesor_externo', 50)->nullable();
             $table->string('asesor_interno', 50)->nullable();
             $table->string('puesto_asesor_interno', 50)->nullable();
 
-            // Contacto
+            // CONTACTO
             $table->string('correo', 100)->nullable();
 
-            // Campos obligatorios
-            $table->integer('seguro');
-            $table->string('no_seguro', 50);
+            // SEGURO
+            $table->boolean('seguro')->default(false);
+            $table->string('no_seguro', 100)->nullable(); // ← NÚMERO / NOMBRE
 
-            // Coordinador (AHORA REALMENTE NULLABLE)
+            // COORDINADOR
             $table->string('coordinador', 50)->nullable();
 
-            // Estados tipo char(1)
-            $table->char('aceptado', 1)->nullable();
-            $table->char('impreso', 1)->nullable();
-            $table->char('acreditado', 1)->nullable();
-            $table->char('autoriza_asesor', 1)->nullable();
+            // ESTADOS
+            $table->boolean('aceptado')->default(false);
+            $table->boolean('impreso')->default(false);
+            $table->boolean('acreditado')->default(false);
+            $table->boolean('autoriza_asesor')->default(false);
 
-            // Revisores
+            // REVISORES
             $table->string('revisor_1', 50)->nullable();
             $table->string('revisor_2', 50)->nullable();
 
-            // Intermediario
+            // INTERMEDIARIO
             $table->string('intermediario', 50)->nullable();
             $table->string('puesto_intermediario', 50)->nullable();
 

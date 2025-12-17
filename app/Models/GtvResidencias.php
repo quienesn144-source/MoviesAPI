@@ -8,6 +8,7 @@ class GtvResidencias extends Model
 {
     protected $table = 'gtv_residencias';
 
+    // Campos que se pueden llenar masivamente
     protected $fillable = [
         'asesor_externo',
         'puesto_asesor_externo',
@@ -19,11 +20,20 @@ class GtvResidencias extends Model
         'coordinador',
         'aceptado',
         'impreso',
-        'revisor_1',
-        'revisor_2',
         'acreditado',
         'autoriza_asesor',
+        'revisor_1',
+        'revisor_2',
         'intermediario',
-        'puesto_intermediario'
+        'puesto_intermediario',
+    ];
+
+    // Casts: convertir automáticamente a los tipos correctos
+    protected $casts = [
+        'seguro' => 'boolean',
+        'aceptado' => 'boolean',
+        'impreso' => 'boolean',
+        'acreditado' => 'boolean',
+        'autoriza_asesor' => 'boolean',
     ];
 }
